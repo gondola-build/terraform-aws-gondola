@@ -24,12 +24,17 @@ signed entitlement, a controller release, and its immutable OCI digest.
 The default two-controller configuration requires controller subnets in at
 least two Availability Zones.
 
+The default runner uses the GitHub Actions runner 2.339.1 container pinned
+by digest. A custom `runner_container_image` takes precedence. Review the
+[runner image guide](https://gondola.build/docs/runner-images) before upgrading
+and [estimate AWS and license costs](https://gondola.build/docs/costs) before applying.
+
 ## Usage
 
 ```hcl
 module "gondola" {
   source  = "gondola-build/gondola/aws"
-  version = "0.8.1"
+  version = "0.8.2"
 
   name            = "gondola-production"
   vpc_id          = var.vpc_id
@@ -63,7 +68,7 @@ Use an image reference ending in `@sha256:<digest>`. Gondola also requires
 digest-pinned runner images by default.
 
 The module uses separate compatibility metadata for each engine and is tested
-with Terraform 1.16.1 and OpenTofu 1.12.6. Choose one engine for a state and
+with Terraform 1.17.3 and OpenTofu 1.13.14. Choose one engine for a state and
 keep using it for plans, applies, upgrades, and destroys. Follow OpenTofu's
 migration guide before moving an existing Terraform-managed deployment.
 
@@ -247,9 +252,9 @@ metrics, and the remaining published-image acceptance steps.
 
 ## Optional adaptive capacity and daily allowances
 
-Module 0.8.1 pairs with Gondola controller v0.8.2 and includes
+Module 0.8.2 pairs with Gondola controller v0.8.3 and includes
 `adaptive_warm_pools` and `fleet_budgets`. Module/controller 0.7.0 does not
-support these settings. Use the verified v0.8.2 release manifest to select
+support these settings. Use the verified v0.8.3 release manifest to select
 the controller digest and module version before enabling either policy.
 
 Add these inputs to the module configuration for the existing `linux_x64`

@@ -283,7 +283,7 @@ variable "runner_capacity_mode" {
 variable "runner_container_image" {
   description = "GitHub Actions runner container image launched on each EC2 instance. The default is an audited multi-architecture digest; update deliberately as part of a reviewed release."
   type        = string
-  default     = "ghcr.io/actions/actions-runner@sha256:e5496277be5d09bc968b3d64911b74e219ac4a3f2edce956a3ecf9271bea1ef4"
+  default     = "ghcr.io/actions/actions-runner@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f"
 }
 
 variable "runner_root_volume_size" {
