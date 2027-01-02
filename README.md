@@ -1,16 +1,41 @@
-# Gondola on AWS
+# Self-hosted GitHub Actions runners on AWS with Gondola
 
-This module installs the Gondola control plane and its EC2 runner fleets in an
-existing AWS account. It supports both Terraform and OpenTofu.
+Run one Linux job per EC2 instance in your VPC. This Terraform and OpenTofu
+module deploys the Gondola controller on ECS Fargate. The controller starts
+runners for queued jobs and terminates each instance after its job. You manage
+the AWS account, network, permissions and runner images. No Kubernetes cluster
+is required.
 
-Gondola supplies one ephemeral runner for each queued GitHub Actions job. The
-runner executes in the customer's VPC and is terminated after the job. Source
-code, job data, credentials, logs, and runner instances remain in the customer
-account.
+**[Check a workflow for free](https://gondola.build/docs/runner-check)**
+· [Connect to private RDS](https://gondola.build/docs/private-networking)
+· [Install the module](https://gondola.build/docs/install)
 
-The module creates the AWS resources needed to operate Gondola. It does not
-contain the Gondola controller software. A Gondola subscription supplies a
-signed entitlement, a controller release, and its immutable OCI digest.
+## Before you deploy
+
+- **Check the economics.** Enter the durations of your GitHub Actions jobs in
+  the [workflow check](https://gondola.build/docs/runner-check). It rounds each
+  job separately, estimates the EC2 budget left after fixed costs and lets you
+  download a comparison report. It runs in your browser without repository
+  access. Hosted runners can cost less, especially at low usage.
+- **Inspect the plan without AWS credentials.** With Terraform 1.17.3, run
+  the commands below in a fresh checkout. The six
+  [storage tests](tests/storage.tftest.hcl) use a mock provider. They check
+  encryption, deletion on termination and per-fleet gp3 settings in the plan.
+  Initialization downloads the provider. These tests launch no instances.
+
+```sh
+terraform init -backend=false
+terraform test -filter=tests/storage.tftest.hcl
+```
+
+The module is Apache-2.0 licensed. The controller is separate, proprietary
+software and requires a signed entitlement.
+[Business](https://gondola.build/start?plan=business) covers one GitHub
+organization and includes a 14-day trial without a card, then costs USD 49
+per month or USD 490 per year. [See all plans](https://gondola.build/#pricing)
+for personal or multi-organization use. AWS bills infrastructure separately,
+including during the trial. Even with zero idle runners, controllers and
+networking can incur charges.
 
 ## Requirements
 
